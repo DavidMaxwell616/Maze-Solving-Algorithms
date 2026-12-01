@@ -1,0 +1,50 @@
+﻿:root{color-scheme:dark;font-family:Inter,Segoe UI,system-ui,sans-serif;background:#0b1019;color:#edf2ff;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1800px;margin:auto;padding:32px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{font-size:.75rem;letter-spacing:.18em;color:#39ddbd;font-weight:700}h1{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;margin:12px 0}.intro{color:#a8b5cc;line-height:1.6}.badge{font: .75rem monospace;letter-spacing:.12em;color:#8ba2ba;border:1px solid #2b394c;border-radius:6px;padding:12px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#141d2a;border:1px solid #29354a;border-radius:12px;padding:16px;margin-top:26px}button,select{font:inherit;font-size:.875rem;background:#222e41;color:#eef4ff;border:1px solid #3a4a63;border-radius:6px;padding:10px 14px;cursor:pointer}button:hover{background:#34465e}.primary{background:#39ddbd;color:#071d1b;border-color:#39ddbd;font-weight:700;min-width:86px}.primary:hover{background:#83f6dd}label{display:flex;align-items:center;gap:8px;font-size:.875rem;color:#c1cde1}input{accent-color:#39ddbd}output{min-width:25px;font-variant-numeric:tabular-nums}.speed{margin-left:auto}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem;color:#a8b5cc;padding:22px 0}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:9px;height:9px;border-radius:2px}#progress{margin-left:auto;color:#39ddbd}.section-title{display:flex;align-items:baseline;gap:18px;margin-top:8px}h2{font-size:1.05rem}.section-title p{font-size:.875rem;color:#8fa1bb}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:8px 0 28px}.card{background:#131d2b;border:1px solid #2a384e;border-radius:10px;overflow:hidden}.card-head{padding:15px 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:4px}h3{font-size:.95rem;margin:0}.status{font-size:.75rem;color:#a6b5cc}.solved .status{color:#39ddbd}.viewport{width:100%;aspect-ratio:1;background:#101824}.viewport canvas{display:block;width:100%!important;height:100%!important;image-rendering:pixelated}.stats{display:flex;justify-content:space-between;padding:12px 14px;font-size:.8rem;color:#a7b9d1;font-variant-numeric:tabular-nums}.description{font-size:.8rem;line-height:1.5;color:#8fa1bb;padding:0 14px 14px;margin:0;min-height:58px}footer{color:#8294ae;font-size:.8rem;line-height:1.8;border-top:1px solid #263348;padding-top:18px}#error{padding:20px;background:#6c2736}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffbf69;outline-offset:3px}@media(max-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.speed{margin-left:0}}@media(max-width:700px){main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.badge{display:none}.section-title{display:block}.section-title p{margin-top:0}.legend{gap:12px}.card-head{display:block}.status{display:block;margin-top:5px}}@media(max-width:400px){.grid{grid-template-columns:1fr}}
+/* Descriptions stay within their card and remain hoverable over the tooltip. */
+.card-head{position:relative}
+.algorithm-name{font:inherit;font-weight:inherit;text-align:left;color:inherit;background:none;border:0;border-bottom:1px dotted #8fa1bb;border-radius:0;padding:0;cursor:help}
+.algorithm-name:hover{background:none;color:#39ddbd}
+.algorithm-tooltip{position:absolute;top:calc(100% - 10px);left:8px;right:8px;z-index:2;padding:12px;background:#223149;border:1px solid #526786;border-radius:6px;box-shadow:0 6px 18px #0008;font-size:.875rem;font-weight:400;line-height:1.5;color:#edf2ff;visibility:hidden;opacity:0}
+.algorithm-info:not(.dismissed):hover .algorithm-tooltip,.algorithm-info:not(.dismissed):focus-within .algorithm-tooltip{visibility:visible;opacity:1}
+/* Fit the entire observatory into the screen, preserving square maze cells. */
+html,body{width:100%;height:100%;overflow:hidden}
+main{position:absolute;max-width:none;margin:0;padding:16px;transform-origin:top left}
+header{gap:12px}
+h1{font-size:2rem;margin:6px 0}
+.eyebrow{margin:0}
+.intro{margin:6px 0}
+.controls{margin-top:12px;padding:10px;gap:10px}
+.legend{padding:12px 0}
+.section-title{display:flex;margin:0;gap:18px}
+.section-title h2,.section-title p{margin:6px 0}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:6px 0 12px}
+.card-head{display:flex;padding:10px 12px}
+.status{display:inline;margin:0}
+.stats{padding:8px 12px}
+footer{padding-top:8px}
+.race-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.solver-panels{min-width:0}
+.leaderboard{background:#131d2b;border:1px solid #2a384e;border-radius:10px;padding:16px;margin-top:6px}
+.leaderboard h2{margin:0 0 8px;color:#39ddbd}
+.leaderboard-note{font-size:.8rem;line-height:1.5;color:#8fa1bb;margin:8px 0}
+.leaderboard table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.leaderboard th,.leaderboard td{text-align:left;padding:10px 4px;border-bottom:1px solid #26364b}
+.leaderboard thead th{font-size:.75rem;color:#8fa1bb;font-weight:400}
+.leaderboard th:last-child,.leaderboard td:last-child{text-align:right}
+.leaderboard tbody th{font-weight:500}
+.leaderboard-status{display:block;font-size:.75rem;font-weight:400;color:#8fa1bb;margin-top:3px}
+.leaderboard .finished td:first-child,.leaderboard .finished .leaderboard-status{color:#39ddbd}
+/* Fill both screen axes; choose panel rows/columns to maximize square mazes. */
+main{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:0}
+.race-layout{min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) 250px;padding-bottom:12px}
+.solver-panels{min-height:0;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.solver-panels>section{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.section-title{flex-wrap:wrap;gap:0 18px}
+.grid{min-height:0;grid-template-columns:repeat(var(--solver-columns,5),minmax(0,1fr));grid-template-rows:repeat(var(--solver-rows,1),minmax(0,1fr));margin:6px 0 0}
+.card{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:visible;position:relative}
+.card:focus-within,.card:hover{z-index:3}
+.card-head{flex-wrap:wrap;padding:8px}
+.stats{padding:6px 8px}
+.viewport{min-height:0;height:100%;aspect-ratio:auto;overflow:hidden}
+.viewport canvas{object-fit:contain}
+.leaderboard{min-height:0;margin:0;padding:12px}
+.leaderboard th,.leaderboard td{padding:7px 4px}
