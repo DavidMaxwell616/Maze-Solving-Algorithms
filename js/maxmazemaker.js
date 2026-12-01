@@ -1,6 +1,6 @@
 /* MAXMAZEMAKER: randomized depth-first carving with an explicit stack.
- * 0 = passage, 1 = wall, 9 = exit. Retains the original call signature. */
-function makemaze(y, x, w, h, scale, random = Math.random) {
+ * 0 = passage, 1 = wall, 9 = exit. Arguments: width, height, optional RNG. */
+function makemaze(w, h, random = Math.random) {
     if (![w, h].every(n => Number.isInteger(n) && n >= 5 && n % 2 === 1))
         throw new RangeError('Maze dimensions must be odd integers of at least 5.');
     const map = Array.from({ length: h }, () => Array(w).fill(1));

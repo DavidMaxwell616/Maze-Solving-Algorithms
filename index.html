@@ -1,13 +1,15 @@
 ﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maze Lab · Solver Observatory</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<header><div><p class="eyebrow">ALGORITHM OBSERVATORY / PHASER</p><h1>One maze. Ten perspectives.</h1><p class="intro">Watch search strategies and local explorers find their way through the same maze.</p></div><span class="badge">MAXMAZEMAKER</span></header>
-<section class="controls" aria-label="Simulation controls"><button id="play" class="primary">Pause</button><button id="step">Single step</button><button id="reset">Replay</button><button id="generate">New maze</button><label>Grid <select id="size"><option value="15">15 × 15</option><option value="21" selected>21 × 21</option><option value="31">31 × 31</option><option value="41">41 × 41</option></select></label><label class="speed">Steps / second <input id="speed" type="range" min="1" max="120" value="30"><output id="rate">30</output></label><label><input id="fog" type="checkbox" checked> Explorer fog</label></section>
-<div class="legend"><span><i style="background:#39ddbd"></i>Start / solution</span><span><i style="background:#ffbf69"></i>Goal</span><span><i style="background:#527df5"></i>Explored</span><span><i style="background:#a19bff"></i>Frontier</span><span><i style="background:#ffffff"></i>Current cell</span><span id="progress" aria-live="polite">0 / 10 solved</span></div>
-<div class="race-layout"><div class="solver-panels">
-<section><div class="section-title"><h2>Full-view solvers</h2><p>The complete map is known from the start.</p></div><div id="full" class="grid"></div></section>
-<section><div class="section-title"><h2>Internal explorers</h2><p>Only neighboring cells are sensed at each step.</p></div><div id="internal" class="grid"></div></section>
-</div><aside class="leaderboard" aria-labelledby="leaderboard-title"><h2 id="leaderboard-title">Leaderboard</h2><p class="leaderboard-note">Fewest steps to solve · ties share rank</p><table><thead><tr><th scope="col">Rank</th><th scope="col">Algorithm</th><th scope="col">Steps</th></tr></thead><tbody id="leaderboard-rows"></tbody></table><p class="leaderboard-note">Unfinished solvers remain unranked. Steps compare algorithm actions, not CPU time.</p></aside></div>
-<footer>One shared clock · One expansion, removal, or movement per tick · All passages cost 1<br>Perfect mazes have one unique route: compare exploration effort, not route length. Pledge targets the southern exit; it is not a general interior-goal search.</footer>
-<p id="error" role="alert" hidden>Phaser could not load. Check your internet connection and reload.</p>
-</main><script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" onerror="document.getElementById('error').hidden=false"></script><script src="maxmazemaker.js"></script><script src="solvers.js"></script><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Maze Lab · Solver Observatory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+    <script src="js/maxmazemaker.js"></script>
+    <script src="js/solvers.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
